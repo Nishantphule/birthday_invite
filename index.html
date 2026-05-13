@@ -30,13 +30,25 @@
       --glass-b:      rgba(212,175,55,.30);
     }
     *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
-    html { scroll-behavior:smooth; font-size:16px; }
+    html { scroll-behavior:smooth; font-size:16px; scroll-padding-bottom:min(28vh,240px); }
     body {
       font-family:'Noto Serif Devanagari',serif;
       background:var(--black);
       color:var(--cream);
       overflow-x:hidden;
       line-height:1.8;
+    }
+    /* Extra scroll space after footer — page keeps going so users reach a clear end */
+    body::after {
+      content:'';
+      display:block;
+      width:100%;
+      min-height:min(42vh,340px);
+      background:
+        radial-gradient(ellipse 80% 50% at 50% 30%,rgba(139,26,46,.12) 0%,transparent 55%),
+        linear-gradient(180deg,#05020a 0%,#0a0618 45%,#05020a 100%);
+      position:relative;
+      z-index:2;
     }
 
     /* ══════════════════════════════════════════════
@@ -57,6 +69,7 @@
     @keyframes sparkle    { 0%{opacity:1;transform:scale(0) rotate(0deg)} 100%{opacity:0;transform:scale(1.6) rotate(200deg)} }
     @keyframes borderSpin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
     @keyframes float50    { 0%,100%{transform:translateY(0px)} 50%{transform:translateY(-12px)} }
+    @keyframes scrollHintNudge { 0%,100%{opacity:.45;transform:translateY(0)} 50%{opacity:.9;transform:translateY(5px)} }
 
     /* ══════════════════════════════════════════════
        PARTICLE CANVAS
@@ -227,7 +240,28 @@
       display:flex; flex-direction:column; align-items:center; gap:7px;
       z-index:5; opacity:0; animation:fadeIn 1.5s ease 2s both;
     }
-    .scroll-hint p { font-size:10px; letter-spacing:2px; color:var(--gold-dk); font-family:'Noto Sans Devanagari',sans-serif; }
+    .scroll-continue {
+      text-align:center;
+      font-family:'Noto Sans Devanagari',sans-serif;
+      font-size:.74rem;
+      color:rgba(212,175,55,.42);
+      letter-spacing:2px;
+      padding:8px 20px 28px;
+      margin:0 auto;
+      max-width:420px;
+      line-height:1.6;
+      position:relative;
+      z-index:3;
+    }
+    .scroll-continue::before {
+      content:'✦'; display:block; font-size:.85rem; opacity:.55; margin-bottom:10px;
+      animation:scrollHintNudge 2.4s ease-in-out infinite;
+    }
+    .scroll-continue--tight {
+      padding-top:20px;
+      padding-bottom:12px;
+      margin-top:8px;
+    }
     .arrow-down {
       width:18px; height:18px; border-right:2px solid var(--gold); border-bottom:2px solid var(--gold);
       transform:rotate(45deg); animation:bounce 2s ease-in-out infinite;
@@ -287,7 +321,7 @@
        INVITATION CARD SECTION
     ══════════════════════════════════════════════ */
     #invitation {
-      padding:80px 22px;
+      padding:80px 22px 108px;
       background:linear-gradient(180deg,#05020a 0%,#0e0518 55%,#05020a 100%);
     }
     #invitation::before {
@@ -368,7 +402,7 @@
        COUNTDOWN
     ══════════════════════════════════════════════ */
     #countdown {
-      padding:70px 22px 85px;
+      padding:78px 22px 112px;
       background:linear-gradient(180deg,#05020a 0%,#0d041a 55%,#05020a 100%);
       text-align:center;
       position:relative;
@@ -492,7 +526,7 @@
        EVENT DETAILS
     ══════════════════════════════════════════════ */
     #details {
-      padding:80px 22px;
+      padding:88px 22px 108px;
       background:linear-gradient(180deg,#05020a 0%,#100620 55%,#05020a 100%);
     }
     .det-grid {
@@ -524,7 +558,7 @@
        LOCATION CTA
     ══════════════════════════════════════════════ */
     #loc {
-      padding:60px 22px 90px; text-align:center;
+      padding:68px 22px 118px; text-align:center;
       background:linear-gradient(180deg,#05020a 0%,#0e0518 100%);
     }
     .maps-btn {
@@ -557,9 +591,16 @@
     ══════════════════════════════════════════════ */
     footer {
       background:linear-gradient(180deg,#0e0518 0%,#05020a 100%);
-      padding:52px 22px 30px; text-align:center;
+      padding:56px 22px calc(72px + env(safe-area-inset-bottom, 0px)); text-align:center;
       border-top:1px solid rgba(212,175,55,.18);
       position:relative; z-index:2;
+    }
+    .ft-close {
+      font-family:'Noto Sans Devanagari',sans-serif;
+      font-size:.8rem;
+      color:rgba(200,180,138,.55);
+      margin-top:28px;
+      line-height:1.7;
     }
     .ft-line { height:3px; background:linear-gradient(90deg,transparent,var(--gold),var(--maroon),var(--gold),transparent); margin-bottom:38px; }
     .ft-om { font-size:2.2rem; color:var(--gold); text-shadow:0 0 20px rgba(212,175,55,.6); margin-bottom:14px; }
@@ -592,10 +633,10 @@
       .hero-title { letter-spacing:1px; }
       .inv-card { padding:34px 20px; }
       .inner-border { padding:24px 16px; }
-      #invitation { padding:60px 14px; }
-      #countdown  { padding:55px 14px 65px; }
-      #details    { padding:55px 14px; }
-      #loc        { padding:44px 14px 65px; }
+      #invitation { padding:60px 14px 88px; }
+      #countdown  { padding:58px 14px 92px; }
+      #details    { padding:62px 14px 88px; }
+      #loc        { padding:48px 14px 96px; }
       .det-grid   { grid-template-columns:1fr; max-width:440px; }
     }
 
@@ -617,7 +658,7 @@
       .hero-tagline { font-size:clamp(.82rem,3.5vw,1rem); letter-spacing:2px; }
 
       /* invitation card */
-      #invitation { padding:50px 12px; }
+      #invitation { padding:50px 12px 76px; }
       .inv-card   { padding:22px 14px; border-radius:6px; }
       .inner-border { padding:18px 12px; }
       .badge-50   { width:70px; height:70px; font-size:1.7rem; }
@@ -627,7 +668,7 @@
       .badge      { font-size:.84rem; padding:5px 16px; }
 
       /* countdown — 2×2 grid, hide colons */
-      #countdown  { padding:50px 12px 60px; }
+      #countdown  { padding:50px 12px 84px; }
       .cd-wrap    { display:grid; grid-template-columns:1fr 1fr; gap:14px; max-width:360px; margin:32px auto 0; }
       .cd-sep     { display:none; }
       .cd-box     { border-radius:14px; padding:18px 10px 18px; min-width:unset; margin:0; }
@@ -636,7 +677,7 @@
       .cd-lbl     { font-size:.78rem; letter-spacing:0; }
 
       /* event details */
-      #details  { padding:50px 12px; }
+      #details  { padding:50px 12px 76px; }
       .det-card { padding:22px 16px; }
       .det-icon { font-size:2rem; margin-bottom:10px; }
       .det-title{ font-size:.68rem; }
@@ -644,11 +685,11 @@
       .sec-heading { font-size:clamp(1.6rem,7vw,2.4rem); }
 
       /* location */
-      #loc { padding:40px 12px 60px; }
+      #loc { padding:40px 12px 88px; }
       .maps-btn { padding:14px 28px; font-size:clamp(.92rem,4vw,1.05rem); width:100%; max-width:320px; justify-content:center; }
 
       /* footer */
-      footer { padding:38px 16px 24px; }
+      footer { padding:38px 16px calc(56px + env(safe-area-inset-bottom, 0px)); }
       .ft-main { font-size:clamp(1rem,4.5vw,1.3rem); }
       .ft-om   { font-size:1.8rem; }
     }
@@ -706,7 +747,7 @@
   </div>
 
   <div class="scroll-hint">
-    <p>खाली पहा</p>
+    <p>आमंत्रण व कार्यक्रम खाली स्क्रोल करा</p>
     <div class="arrow-down"></div>
   </div>
 
@@ -773,6 +814,7 @@
       </div>
     </div>
   </div>
+  <p class="scroll-continue" aria-hidden="true">खाली पहा — उर्वरित वेळ व कार्यक्रम तपशील</p>
 </section>
 
 <!-- ═══ COUNTDOWN ═══ -->
@@ -803,6 +845,7 @@
       <div class="cd-lbl">सेकंद</div>
     </div>
   </div>
+  <p class="scroll-continue" aria-hidden="true">खाली पहा — दिनांक, वेळ व पत्ता</p>
 </section>
 
 <!-- ═══ EVENT DETAILS ═══ -->
@@ -817,7 +860,7 @@
     <div class="det-card">
       <div class="det-icon">📅</div>
       <div class="det-title">दिनांक</div>
-      <div class="det-val"><strong>१४ मे २०२६</strong>बुधवार</div>
+      <div class="det-val"><strong>१४ मे २०२६</strong> गुरुवार</div>
     </div>
 
     <div class="det-card">
@@ -840,6 +883,7 @@
       </div>
     </div>
   </div>
+  <p class="scroll-continue" aria-hidden="true">खाली पहा — नकाशाचा दुवा व शेवटचा संदेश</p>
 </section>
 
 <!-- ═══ LOCATION CTA ═══ -->
@@ -854,6 +898,7 @@
       <span>📍</span>
       <span>Google Maps वर पहा</span>
     </a>
+    <p class="scroll-continue scroll-continue--tight" aria-hidden="true">खाली पहा — परिवाराचा शेवटचा संदेश</p>
   </div>
 </section>
 
@@ -865,6 +910,7 @@
   <div class="ft-div"></div>
   <div class="floral" style="font-size:.95rem;letter-spacing:8px;margin:12px 0">✦ &nbsp; ❋ &nbsp; ✦</div>
   <p class="ft-sub">© 2026 &nbsp;|&nbsp; Kothamire Parivar &nbsp;|&nbsp; Nashik</p>
+  <p class="ft-close">आपण पृष्ठाच्या शेवटपर्यंत आला आहात.<br/>आपल्या उपस्थितीची आम्हाला उत्सुकता आहे.</p>
 </footer>
 
 
