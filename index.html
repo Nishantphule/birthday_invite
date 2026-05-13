@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#05020a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>कौटुंबिक सोहळा | कोथमिरे परिवार</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@300;400;500;600;700;900&family=Noto+Sans+Devanagari:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ══════════════════════════════════════════════
+       VARIABLES & RESET
+    ══════════════════════════════════════════════ */
+    :root {
+      --gold:         #d4af37;
+      --gold-lt:      #f5d76e;
+      --gold-dk:      #a07828;
+      --gold-pale:    rgba(212,175,55,.08);
+      --maroon:       #8b1a2e;
+      --maroon-dk:    #5c1020;
+      --maroon-deep:  #2a0510;
+      --black:        #05020a;
+      --black-mid:    #0d0815;
+      --cream:        #f5e6c8;
+      --cream-dim:    #c8b48a;
+      --glass:        rgba(12,5,22,.80);
+      --glass-b:      rgba(212,175,55,.30);
+    }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; font-size:16px; }
+    body {
+      font-family:'Noto Serif Devanagari',serif;
+      background:var(--black);
+      color:var(--cream);
+      overflow-x:hidden;
+      line-height:1.8;
+    }
+
+    /* ══════════════════════════════════════════════
+       KEYFRAMES
+    ══════════════════════════════════════════════ */
+    @keyframes fadeInUp   { from{opacity:0;transform:translateY(40px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes fadeIn     { from{opacity:0}  to{opacity:1} }
+    @keyframes scaleIn    { from{opacity:0;transform:scale(.8)} to{opacity:1;transform:scale(1)} }
+    @keyframes shimmer    { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
+    @keyframes flicker    { 0%,100%{transform:scaleX(1) rotate(-2deg)} 25%{transform:scaleX(.85) rotate(2deg)} 50%{transform:scaleX(1.1) rotate(-1deg)} 75%{transform:scaleX(.9) rotate(1.5deg)} }
+    @keyframes omGlow     { 0%,100%{filter:drop-shadow(0 0 12px rgba(212,175,55,.7))} 50%{filter:drop-shadow(0 0 28px rgba(212,175,55,1)) drop-shadow(0 0 50px rgba(255,200,0,.4))} }
+    @keyframes bounce     { 0%,100%{transform:rotate(45deg) translateY(0)} 50%{transform:rotate(45deg) translateY(8px)} }
+    @keyframes ctaPulse   { 0%,100%{box-shadow:0 0 28px rgba(139,26,46,.6),0 0 55px rgba(212,175,55,.12)} 50%{box-shadow:0 0 50px rgba(139,26,46,.9),0 0 80px rgba(212,175,55,.30)} }
+    @keyframes rotGlow    { 0%,100%{box-shadow:0 0 28px rgba(212,175,55,.5),0 0 55px rgba(212,175,55,.25)} 50%{box-shadow:0 0 50px rgba(212,175,55,.9),0 0 80px rgba(212,175,55,.5)} }
+    @keyframes floatUp    { 0%{transform:translateY(0) translateX(0);opacity:0} 4%{opacity:.92} 96%{opacity:.92} 100%{transform:translateY(-110vh) translateX(var(--sx,0px));opacity:0} }
+    @keyframes textGlow   { 0%,100%{filter:drop-shadow(0 0 8px rgba(212,175,55,.3))} 50%{filter:drop-shadow(0 0 22px rgba(212,175,55,.85))} }
+    @keyframes musicBeat  { 0%,100%{transform:scaleY(1)} 50%{transform:scaleY(1.4)} }
+    @keyframes sparkle    { 0%{opacity:1;transform:scale(0) rotate(0deg)} 100%{opacity:0;transform:scale(1.6) rotate(200deg)} }
+    @keyframes borderSpin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+    @keyframes float50    { 0%,100%{transform:translateY(0px)} 50%{transform:translateY(-12px)} }
+
+    /* ══════════════════════════════════════════════
+       PARTICLE CANVAS
+    ══════════════════════════════════════════════ */
+    #particleCanvas {
+      position:fixed; inset:0;
+      pointer-events:none;
+      z-index:1;
+      opacity:.75;
+    }
+
+    /* ══════════════════════════════════════════════
+       MUSIC BUTTON
+    ══════════════════════════════════════════════ */
+    #musicBtn {
+      position:fixed; top:18px; right:18px; z-index:9999;
+      display:flex; align-items:center; gap:8px;
+      background:linear-gradient(135deg,rgba(10,4,18,.88),rgba(92,16,32,.4));
+      border:1.5px solid var(--gold);
+      border-radius:30px; padding:9px 18px;
+      color:var(--gold); font-family:'Noto Sans Devanagari',sans-serif;
+      font-size:12px; letter-spacing:.5px; cursor:pointer;
+      backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+      transition:all .3s;
+      box-shadow:0 0 14px rgba(212,175,55,.2), inset 0 0 12px rgba(212,175,55,.05);
+    }
+    #musicBtn:hover { box-shadow:0 0 28px rgba(212,175,55,.5); transform:scale(1.05); }
+    .music-bars { display:flex; align-items:flex-end; gap:2px; height:14px; }
+    .music-bars span {
+      display:block; width:3px; border-radius:2px;
+      background:var(--gold);
+      animation:musicBeat 1s ease-in-out infinite;
+    }
+    .music-bars span:nth-child(1){ height:6px;  animation-delay:0s }
+    .music-bars span:nth-child(2){ height:12px; animation-delay:.15s }
+    .music-bars span:nth-child(3){ height:8px;  animation-delay:.3s }
+    .music-bars span:nth-child(4){ height:14px; animation-delay:.1s }
+    .music-bars span:nth-child(5){ height:5px;  animation-delay:.25s }
+    #musicBtn.paused .music-bars span { animation-play-state:paused; opacity:.4; }
+
+    /* ══════════════════════════════════════════════
+       HERO
+    ══════════════════════════════════════════════ */
+    #hero {
+      min-height:100vh; position:relative;
+      display:flex; flex-direction:column;
+      justify-content:center; align-items:center;
+      text-align:center;
+      overflow-x:hidden;
+      overflow-y:visible;
+      padding:90px 24px 70px;
+      background:radial-gradient(ellipse 80% 65% at 50% 35%, #1e0a18 0%, #0d0515 45%, #05020a 100%);
+      z-index:2;
+    }
+    #hero::before {
+      content:''; position:absolute; inset:0;
+      background:
+        radial-gradient(circle at 18% 55%, rgba(139,26,46,.18) 0%, transparent 50%),
+        radial-gradient(circle at 82% 22%, rgba(212,175,55,.11) 0%, transparent 45%),
+        radial-gradient(circle at 55% 80%, rgba(139,26,46,.12) 0%, transparent 42%);
+    }
+
+    /* Gradient border lines */
+    .h-border {
+      position:absolute; left:0; right:0; height:5px;
+      background:linear-gradient(90deg,transparent 0%,var(--maroon) 8%,var(--gold) 28%,var(--gold-lt) 50%,var(--gold) 72%,var(--maroon) 92%,transparent 100%);
+      box-shadow:0 0 18px var(--gold-dk);
+    }
+    .h-border.top { top:0; }
+    .h-border.bot { bottom:0; }
+
+    /* DIYA CORNERS */
+    .diya { position:absolute; display:flex; flex-direction:column; align-items:center; z-index:4; }
+    .diya.tl { top:14px; left:14px; }
+    .diya.tr { top:14px; right:14px; }
+    .diya.bl { bottom:14px; left:14px; }
+    .diya.br { bottom:14px; right:14px; }
+
+    .diya-flame {
+      width:11px; height:20px;
+      background:linear-gradient(180deg,#fffde0 0%,#ffd700 30%,#ff8c00 68%,#ff4500 100%);
+      border-radius:50% 50% 28% 28%;
+      animation:flicker 1.6s ease-in-out infinite;
+      box-shadow:0 0 10px #ffd700, 0 0 22px rgba(255,160,0,.8), 0 0 45px rgba(255,80,0,.35);
+    }
+    .diya-bowl {
+      width:28px; height:11px; margin-top:-3px;
+      background:linear-gradient(180deg,var(--gold-dk) 0%,#8b6914 100%);
+      border-radius:0 0 50% 50%;
+      box-shadow:0 2px 10px rgba(212,175,55,.5);
+    }
+    .diya-glow {
+      position:absolute; top:-5px; left:50%; transform:translateX(-50%);
+      width:50px; height:50px; border-radius:50%;
+      background:radial-gradient(circle,rgba(255,180,0,.25) 0%,transparent 70%);
+      animation:flicker 1.6s ease-in-out infinite;
+    }
+
+    /* HERO CONTENT */
+    .hero-content { position:relative; z-index:5; display:flex; flex-direction:column; align-items:center; gap:14px; }
+
+    .om-symbol {
+      font-size:clamp(2.2rem,6vw,3.8rem);
+      color:var(--gold);
+      opacity:0; animation:scaleIn 1.4s ease .3s both, omGlow 3s ease-in-out 1.7s infinite;
+      line-height:1;
+    }
+
+    @keyframes heroTitleGlow {
+      0%,100%{ color:#f0dc82;
+        text-shadow:
+          0 2px 0 rgba(120,85,20,.35),
+          0 -1px 0 rgba(255,250,220,.25),
+          0 0 24px rgba(212,175,55,.75),
+          0 0 55px rgba(212,175,55,.38),
+          0 0 90px rgba(139,26,46,.15);
+      }
+      50%{ color:#fff8e4;
+        text-shadow:
+          0 2px 0 rgba(120,85,20,.28),
+          0 -1px 0 rgba(255,255,255,.45),
+          0 0 38px rgba(212,175,55,.95),
+          0 0 75px rgba(212,175,55,.48),
+          0 0 110px rgba(139,26,46,.22);
+      }
+    }
+
+    /*
+      Same WebKit bug as countdown: background-clip:text + filter clips Devanagari शिरोरेषा.
+      Solid gold + text-shadow + gentle pulse (replaces gradient+drop-shadow+shimmer).
+    */
+    .hero-title {
+      font-size:clamp(3rem,11vw,7rem);
+      font-weight:900;
+      line-height:1.28;
+      letter-spacing:2px;
+      padding:0.18em 0.5rem 0.06em;
+      margin:0;
+      color:#fcefb7;
+      text-shadow:
+        0 2px 0 rgba(100,70,15,.4),
+        0 -1px 0 rgba(255,248,210,.3),
+        0 4px 12px rgba(0,0,0,.45),
+        0 0 28px rgba(212,175,55,.78),
+        0 0 60px rgba(212,175,55,.4),
+        0 0 100px rgba(139,26,46,.18);
+      animation:fadeInUp 1.4s ease .6s both, heroTitleGlow 4s ease-in-out 2s infinite;
+    }
+
+    .hero-tagline {
+      font-size:clamp(.9rem,2.5vw,1.15rem);
+      color:var(--cream-dim);
+      letter-spacing:3px; text-transform:uppercase;
+      font-family:'Noto Sans Devanagari',sans-serif; font-weight:300;
+      opacity:0; animation:fadeInUp 1.4s ease 1.1s both;
+    }
+
+    /* GOLD DIVIDER */
+    .g-divider { display:flex; align-items:center; gap:12px; width:100%; max-width:480px; }
+    .g-divider .line { flex:1; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); }
+    .g-divider .dia  { width:7px; height:7px; background:var(--gold); transform:rotate(45deg); box-shadow:0 0 8px var(--gold); flex-shrink:0; }
+    .g-divider .dia.lg { width:11px; height:11px; }
+    .gd-fade { opacity:0; animation:fadeIn 1.4s ease 1s both; }
+
+    /* SCROLL HINT */
+    .scroll-hint {
+      position:absolute; bottom:28px; left:50%; transform:translateX(-50%);
+      display:flex; flex-direction:column; align-items:center; gap:7px;
+      z-index:5; opacity:0; animation:fadeIn 1.5s ease 2s both;
+    }
+    .scroll-hint p { font-size:10px; letter-spacing:2px; color:var(--gold-dk); font-family:'Noto Sans Devanagari',sans-serif; }
+    .arrow-down {
+      width:18px; height:18px; border-right:2px solid var(--gold); border-bottom:2px solid var(--gold);
+      transform:rotate(45deg); animation:bounce 2s ease-in-out infinite;
+    }
+
+    /* ══════════════════════════════════════════════
+       FLOATING BALLOONS
+    ══════════════════════════════════════════════ */
+    .balloon {
+      position:fixed; bottom:-130px;
+      width:60px; height:74px; border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      font-family:'Noto Serif Devanagari',serif;
+      font-size:16px; font-weight:700; color:var(--black);
+      z-index:2; pointer-events:none;
+      animation:floatUp linear infinite;
+    }
+    /* On mobile, balloons are smaller and peek from screen edges */
+    @media(max-width:700px){
+      .balloon { width:44px; height:54px; font-size:12px; }
+    }
+    .balloon::before {
+      content:''; position:absolute; bottom:-28px; left:50%; transform:translateX(-50%);
+      width:1.5px; height:28px; background:rgba(212,175,55,.45);
+    }
+    .balloon::after {
+      content:''; position:absolute; top:9px; left:14px;
+      width:9px; height:7px; background:rgba(255,255,255,.28);
+      border-radius:50%; transform:rotate(-30deg);
+    }
+
+    /* ══════════════════════════════════════════════
+       SECTIONS COMMON
+    ══════════════════════════════════════════════ */
+    section { position:relative; z-index:2; }
+    .container { max-width:900px; margin:0 auto; padding:0 22px; }
+
+    .sec-label {
+      font-size:.68rem; letter-spacing:2px; text-transform:uppercase;
+      color:var(--maroon); font-family:'Noto Sans Devanagari',sans-serif;
+      margin-bottom:8px;
+    }
+    .sec-heading {
+      font-size:clamp(1.8rem,5vw,3.1rem); font-weight:700;
+      background:linear-gradient(135deg,var(--gold-dk),var(--gold),var(--gold-lt),var(--gold));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+      filter:drop-shadow(0 0 12px rgba(212,175,55,.38));
+      line-height:1.3;
+    }
+    .floral { text-align:center; color:var(--gold); font-size:1.4rem; letter-spacing:10px; margin:12px 0; opacity:.65; }
+
+    /* Animate on scroll */
+    .aos { opacity:0; transform:translateY(32px); transition:opacity .8s ease,transform .8s ease; }
+    .aos.on { opacity:1; transform:translateY(0); }
+
+    /* ══════════════════════════════════════════════
+       INVITATION CARD SECTION
+    ══════════════════════════════════════════════ */
+    #invitation {
+      padding:80px 22px;
+      background:linear-gradient(180deg,#05020a 0%,#0e0518 55%,#05020a 100%);
+    }
+    #invitation::before {
+      content:''; position:absolute; inset:0;
+      background:
+        radial-gradient(circle at 25% 50%, rgba(139,26,46,.14) 0%,transparent 55%),
+        radial-gradient(circle at 75% 30%, rgba(212,175,55,.08) 0%,transparent 50%);
+    }
+
+    .inv-card {
+      max-width:740px; margin:0 auto;
+      background:linear-gradient(150deg,rgba(18,6,28,.94) 0%,rgba(12,4,20,.96) 50%,rgba(18,6,28,.94) 100%);
+      border:1px solid rgba(212,175,55,.38);
+      border-radius:4px; padding:48px 38px;
+      position:relative;
+      backdrop-filter:blur(22px); -webkit-backdrop-filter:blur(22px);
+      box-shadow:0 0 65px rgba(139,26,46,.28),0 0 110px rgba(212,175,55,.09),inset 0 0 60px rgba(212,175,55,.025);
+      opacity:0; transform:translateY(40px);
+      transition:opacity .9s ease,transform .9s ease;
+    }
+    .inv-card.on { opacity:1; transform:translateY(0); }
+
+    /* Animated glow border */
+    .inv-card::before {
+      content:''; position:absolute; inset:-2px; border-radius:5px;
+      background:linear-gradient(135deg,var(--gold),var(--maroon),var(--gold-lt),var(--maroon-dk),var(--gold));
+      background-size:300% 300%;
+      animation:shimmer 5s ease infinite;
+      z-index:-1; opacity:.4;
+    }
+
+    /* Corner ornaments */
+    .cc { position:absolute; width:46px; height:46px; }
+    .cc::before,.cc::after { content:''; position:absolute; background:var(--gold); }
+    .cc::before { width:100%; height:2px; top:0; left:0; }
+    .cc::after  { width:2px; height:100%; top:0; left:0; }
+    .cc.tl { top:-1px; left:-1px; }
+    .cc.tr { top:-1px; right:-1px; transform:scaleX(-1); }
+    .cc.bl { bottom:-1px; left:-1px; transform:scaleY(-1); }
+    .cc.br { bottom:-1px; right:-1px; transform:scale(-1,-1); }
+
+    .inner-border { border:1px solid rgba(212,175,55,.18); border-radius:2px; padding:32px 28px; }
+
+    /* Golden 50 badge */
+    .badge-50 {
+      width:82px; height:82px; border-radius:50%;
+      background:linear-gradient(135deg,var(--gold-dk) 0%,var(--gold) 35%,var(--gold-lt) 55%,var(--gold) 100%);
+      display:flex; align-items:center; justify-content:center;
+      font-size:2rem; font-weight:900; color:var(--black); margin:0 auto 16px;
+      box-shadow:0 0 30px rgba(212,175,55,.55),0 0 60px rgba(212,175,55,.28);
+      animation:rotGlow 4s ease-in-out infinite, float50 4s ease-in-out infinite;
+      position:relative;
+    }
+    .badge-50::after {
+      content:''; position:absolute; inset:-5px; border-radius:50%;
+      border:1.5px dashed rgba(212,175,55,.4);
+      animation:borderSpin 10s linear infinite;
+    }
+
+    .card-text { text-align:center; font-size:clamp(1rem,2.6vw,1.18rem); line-height:2.3; color:var(--cream); }
+    .hl  { color:var(--gold-lt); font-size:clamp(1.15rem,3vw,1.38rem); font-weight:700; display:block; text-shadow:0 0 20px rgba(212,175,55,.5); margin:4px 0; }
+    .sub { color:var(--cream-dim); font-size:.9em; font-style:italic; display:block; margin:10px 0; letter-spacing:1px; }
+    .inv-name { color:var(--gold); font-size:clamp(1.05rem,2.6vw,1.28rem); font-weight:700; display:block; text-shadow:0 0 16px rgba(212,175,55,.4); margin:2px 0; }
+
+    .badge {
+      display:inline-block;
+      background:linear-gradient(135deg,var(--maroon-dk),var(--maroon));
+      border:1px solid var(--gold-dk); border-radius:24px;
+      padding:6px 20px; font-size:.88rem; color:var(--gold-lt); letter-spacing:.8px;
+      margin:10px 4px;
+    }
+
+    .dot-row { display:flex; align-items:center; justify-content:center; gap:8px; margin:16px 0; }
+    .dot-row .dl  { flex:1; max-width:70px; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); }
+    .dot-row .dot { width:5px; height:5px; background:var(--gold); border-radius:50%; box-shadow:0 0 5px var(--gold); }
+
+    /* ══════════════════════════════════════════════
+       COUNTDOWN
+    ══════════════════════════════════════════════ */
+    #countdown {
+      padding:70px 22px 85px;
+      background:linear-gradient(180deg,#05020a 0%,#0d041a 55%,#05020a 100%);
+      text-align:center;
+      position:relative;
+    }
+    /* Soft radial glow behind countdown */
+    #countdown::before {
+      content:''; position:absolute; inset:0; pointer-events:none;
+      background:radial-gradient(ellipse 70% 60% at 50% 50%,rgba(139,26,46,.18) 0%,transparent 70%);
+    }
+
+    .cd-wrap {
+      display:flex; justify-content:center; align-items:center;
+      gap:10px; flex-wrap:wrap; margin-top:44px; position:relative; z-index:1;
+    }
+
+    .cd-box {
+      /* NO backdrop-filter — it creates a hard compositing clip that cuts number tops */
+      background:linear-gradient(175deg,#230a40 0%,#160530 50%,#0c0220 100%);
+      border:1.5px solid rgba(212,175,55,.55);
+      border-radius:18px;
+      padding:20px 20px 22px;
+      min-width:clamp(90px,20vw,138px);
+      position:relative; overflow:visible;
+      box-shadow:
+        0 0 32px rgba(212,175,55,.18),
+        0 0 65px rgba(139,26,46,.22),
+        0 6px 30px rgba(0,0,0,.65),
+        inset 0 0 30px rgba(212,175,55,.06);
+      margin:4px;
+      transition:box-shadow .3s;
+    }
+    .cd-box:hover {
+      box-shadow:
+        0 0 55px rgba(212,175,55,.35),
+        0 0 95px rgba(139,26,46,.32),
+        0 8px 40px rgba(0,0,0,.7),
+        inset 0 0 40px rgba(212,175,55,.10);
+    }
+
+    /* Glowing gold border top — kept as decorative, no large spread that blocks numbers */
+    .cd-box::before {
+      content:''; position:absolute; top:-1px; left:15%; right:15%; height:2px;
+      background:linear-gradient(90deg,transparent,var(--gold-lt),var(--gold),var(--gold-lt),transparent);
+      box-shadow:0 0 10px var(--gold), 0 0 20px rgba(212,175,55,.4);
+      border-radius:2px;
+    }
+    /* Subtle bottom reflection only — not covering numbers */
+    .cd-box::after {
+      content:''; position:absolute; bottom:0; left:0; right:0; height:35%;
+      background:linear-gradient(0deg,rgba(212,175,55,.05) 0%,transparent 100%);
+      pointer-events:none; border-radius:0 0 18px 18px;
+    }
+
+    /*
+      BUGFIX (WebKit / Chrome mobile): NEVER combine
+      background-clip:text + filter on the same element — it clips glyph tops.
+      Numbers use solid gold + text-shadow only (no clip, same luxury look).
+    */
+    .cd-inner {
+      position:relative;
+      padding:0.2em 0 18px;
+      margin-bottom:14px;
+      min-height:1.15em;
+    }
+    .cd-inner::after {
+      content:''; position:absolute; bottom:0; left:-20px; right:-20px; height:1px;
+      background:linear-gradient(90deg,transparent,rgba(212,175,55,.3),transparent);
+    }
+
+    .cd-num {
+      font-family:'Noto Serif Devanagari',ui-serif,Georgia,serif;
+      font-size:clamp(3rem,9vw,5.5rem);
+      font-weight:900;
+      line-height:1.12;
+      letter-spacing:-0.03em;
+      font-variant-numeric:tabular-nums;
+      display:block;
+      color:#fcefb7;
+      /* Metallic depth + glow — safe alternative to gradient+filter */
+      text-shadow:
+        0 1px 0 rgba(255,255,255,.35),
+        0 -1px 0 rgba(90,60,10,.4),
+        0 2px 4px rgba(0,0,0,.45),
+        0 0 14px rgba(212,175,55,.85),
+        0 0 28px rgba(212,175,55,.45),
+        0 0 48px rgba(212,175,55,.22);
+    }
+
+    /* Fade-in only on countdown tiles — translateY + GPU layers can worsen clipping */
+    #countdown .cd-box.aos {
+      opacity:0;
+      transform:none;
+      transition:opacity .75s ease;
+    }
+    #countdown .cd-box.aos.on {
+      opacity:1;
+      transform:none;
+    }
+
+    /* Label — NO letter-spacing (breaks Devanagari matras) */
+    .cd-lbl {
+      font-size:clamp(.72rem,1.8vw,.88rem);
+      color:rgba(212,175,55,.75);
+      font-family:'Noto Sans Devanagari',sans-serif;
+      font-weight:500;
+      letter-spacing:0;
+    }
+
+    /* Colon separator */
+    .cd-sep {
+      font-size:clamp(2.2rem,5.5vw,4rem); font-weight:900;
+      color:var(--gold);
+      text-shadow:0 0 16px rgba(212,175,55,.75), 0 0 35px rgba(212,175,55,.3);
+      padding:0 2px; margin-bottom:30px;
+      animation:blink 1s ease-in-out infinite;
+      align-self:center; flex-shrink:0;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.2} }
+
+    /* ══════════════════════════════════════════════
+       EVENT DETAILS
+    ══════════════════════════════════════════════ */
+    #details {
+      padding:80px 22px;
+      background:linear-gradient(180deg,#05020a 0%,#100620 55%,#05020a 100%);
+    }
+    .det-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:22px; max-width:860px; margin:46px auto 0;
+    }
+    .det-card {
+      background:linear-gradient(135deg,rgba(14,4,22,.92),rgba(92,16,32,.22));
+      border:1px solid rgba(212,175,55,.28); border-radius:8px;
+      padding:28px 22px; text-align:center;
+      backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+      box-shadow:0 0 28px rgba(139,26,46,.14);
+      transition:transform .3s,box-shadow .3s,border-color .3s;
+      opacity:0; transform:translateY(28px); transition:opacity .7s ease,transform .7s ease,box-shadow .3s,border-color .3s;
+    }
+    .det-card.on { opacity:1; transform:translateY(0); }
+    .det-card:hover { box-shadow:0 0 50px rgba(212,175,55,.2); border-color:rgba(212,175,55,.5); }
+    .det-icon { font-size:2.4rem; margin-bottom:14px; filter:drop-shadow(0 0 9px rgba(212,175,55,.55)); }
+    .det-title {
+      font-size:.72rem; letter-spacing:1px; text-transform:uppercase;
+      color:var(--gold-dk); margin-bottom:10px;
+      font-family:'Noto Sans Devanagari',sans-serif;
+    }
+    .det-val { font-size:clamp(.92rem,2.3vw,1.12rem); color:var(--cream); line-height:1.9; }
+    .det-val strong { color:var(--gold-lt); display:block; font-size:1.08em; }
+
+    /* ══════════════════════════════════════════════
+       LOCATION CTA
+    ══════════════════════════════════════════════ */
+    #loc {
+      padding:60px 22px 90px; text-align:center;
+      background:linear-gradient(180deg,#05020a 0%,#0e0518 100%);
+    }
+    .maps-btn {
+      display:inline-flex; align-items:center; gap:11px;
+      background:linear-gradient(135deg,var(--maroon-dk) 0%,var(--maroon) 50%,var(--maroon-dk) 100%);
+      border:2px solid var(--gold); border-radius:50px;
+      padding:15px 38px; margin-top:28px;
+      color:var(--gold-lt);
+      font-family:'Noto Serif Devanagari',serif;
+      font-size:clamp(.95rem,2.4vw,1.12rem); font-weight:600;
+      text-decoration:none; cursor:pointer;
+      transition:all .4s;
+      animation:ctaPulse 3s ease-in-out infinite;
+      position:relative; overflow:hidden;
+    }
+    .maps-btn::after {
+      content:''; position:absolute; top:-50%; left:-60%;
+      width:50%; height:200%; background:rgba(255,255,255,.06);
+      transform:rotate(20deg); transition:left .5s ease;
+    }
+    .maps-btn:hover::after { left:130%; }
+    .maps-btn:hover {
+      transform:translateY(-4px) scale(1.04);
+      box-shadow:0 12px 50px rgba(212,175,55,.42),0 0 80px rgba(139,26,46,.5);
+      color:#fff; border-color:var(--gold-lt);
+    }
+
+    /* ══════════════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════════════ */
+    footer {
+      background:linear-gradient(180deg,#0e0518 0%,#05020a 100%);
+      padding:52px 22px 30px; text-align:center;
+      border-top:1px solid rgba(212,175,55,.18);
+      position:relative; z-index:2;
+    }
+    .ft-line { height:3px; background:linear-gradient(90deg,transparent,var(--gold),var(--maroon),var(--gold),transparent); margin-bottom:38px; }
+    .ft-om { font-size:2.2rem; color:var(--gold); text-shadow:0 0 20px rgba(212,175,55,.6); margin-bottom:14px; }
+    .ft-main {
+      font-size:clamp(1.1rem,3.2vw,1.55rem); font-weight:600;
+      background:linear-gradient(135deg,var(--gold-dk),var(--gold),var(--gold-lt));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+      margin-bottom:22px;
+    }
+    .ft-div { width:180px; height:1px; background:linear-gradient(90deg,transparent,var(--gold-dk),transparent); margin:16px auto; }
+    .ft-sub { font-size:.76rem; color:rgba(200,180,138,.38); letter-spacing:2px; font-family:'Noto Sans Devanagari',sans-serif; }
+
+    /* ══════════════════════════════════════════════
+       SPARKLE
+    ══════════════════════════════════════════════ */
+    .sparkle {
+      position:fixed; pointer-events:none; z-index:9990;
+      font-size:clamp(10px,2vw,16px); color:var(--gold);
+      text-shadow:0 0 8px var(--gold);
+      animation:sparkle .9s ease-out forwards;
+    }
+
+    /* ══════════════════════════════════════════════
+       MOBILE-FIRST RESPONSIVE
+    ══════════════════════════════════════════════ */
+
+    /* ── tablet / large mobile ── */
+    @media(max-width:768px){
+      #hero { padding:80px 18px 60px; }
+      .hero-title { letter-spacing:1px; }
+      .inv-card { padding:34px 20px; }
+      .inner-border { padding:24px 16px; }
+      #invitation { padding:60px 14px; }
+      #countdown  { padding:55px 14px 65px; }
+      #details    { padding:55px 14px; }
+      #loc        { padding:44px 14px 65px; }
+      .det-grid   { grid-template-columns:1fr; max-width:440px; }
+    }
+
+    /* ── mobile ── */
+    @media(max-width:600px){
+      /* music button — icon only to save space */
+      #musicBtn { top:12px; right:12px; padding:9px 14px; font-size:11px; gap:6px; }
+
+      /* diya corners closer */
+      .diya.tl,.diya.bl { left:6px; }
+      .diya.tr,.diya.br { right:6px; }
+      .diya.tl,.diya.tr { top:6px; }
+      .diya.bl,.diya.br { bottom:6px; }
+
+      /* hero */
+      #hero { padding:72px 16px 56px; }
+      .hero-title { font-size:clamp(2.6rem,13vw,4.5rem); letter-spacing:0px; line-height:1.26; padding:0.16em 0.35rem 0.05em; }
+      .om-symbol  { font-size:clamp(2rem,8vw,3rem); }
+      .hero-tagline { font-size:clamp(.82rem,3.5vw,1rem); letter-spacing:2px; }
+
+      /* invitation card */
+      #invitation { padding:50px 12px; }
+      .inv-card   { padding:22px 14px; border-radius:6px; }
+      .inner-border { padding:18px 12px; }
+      .badge-50   { width:70px; height:70px; font-size:1.7rem; }
+      .card-text  { font-size:clamp(1rem,4.2vw,1.14rem); line-height:2.2; }
+      .hl         { font-size:clamp(1.08rem,4.5vw,1.28rem); }
+      .inv-name   { font-size:clamp(1rem,4.2vw,1.18rem); }
+      .badge      { font-size:.84rem; padding:5px 16px; }
+
+      /* countdown — 2×2 grid, hide colons */
+      #countdown  { padding:50px 12px 60px; }
+      .cd-wrap    { display:grid; grid-template-columns:1fr 1fr; gap:14px; max-width:360px; margin:32px auto 0; }
+      .cd-sep     { display:none; }
+      .cd-box     { border-radius:14px; padding:18px 10px 18px; min-width:unset; margin:0; }
+      .cd-inner   { padding:0.18em 0 14px; margin-bottom:10px; min-height:1.1em; }
+      .cd-num     { font-size:clamp(2.6rem,12vw,3.5rem); line-height:1.15; letter-spacing:-0.02em; }
+      .cd-lbl     { font-size:.78rem; letter-spacing:0; }
+
+      /* event details */
+      #details  { padding:50px 12px; }
+      .det-card { padding:22px 16px; }
+      .det-icon { font-size:2rem; margin-bottom:10px; }
+      .det-title{ font-size:.68rem; }
+      .det-val  { font-size:clamp(.92rem,3.8vw,1.05rem); line-height:1.85; }
+      .sec-heading { font-size:clamp(1.6rem,7vw,2.4rem); }
+
+      /* location */
+      #loc { padding:40px 12px 60px; }
+      .maps-btn { padding:14px 28px; font-size:clamp(.92rem,4vw,1.05rem); width:100%; max-width:320px; justify-content:center; }
+
+      /* footer */
+      footer { padding:38px 16px 24px; }
+      .ft-main { font-size:clamp(1rem,4.5vw,1.3rem); }
+      .ft-om   { font-size:1.8rem; }
+    }
+
+    /* ── very small phones ── */
+    @media(max-width:380px){
+      .hero-title { font-size:clamp(2.2rem,12vw,3.2rem); line-height:1.26; padding:0.14em 0.25rem 0.05em; }
+      .inv-card   { padding:16px 10px; }
+      .inner-border { padding:14px 8px; }
+      .cd-num { font-size:clamp(2rem,10vw,2.8rem); line-height:1.15; }
+      .cd-box { padding:16px 10px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ PARTICLE CANVAS ═══ -->
+<canvas id="particleCanvas"></canvas>
+
+<!-- ═══ MUSIC TOGGLE ═══ -->
+<button id="musicBtn" class="paused" onclick="toggleMusic()">
+  <div class="music-bars">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <span id="musicLabel">संगीत</span>
+</button>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="h-border top"></div>
+
+  <div class="diya tl"><div class="diya-glow"></div><div class="diya-flame"></div><div class="diya-bowl"></div></div>
+  <div class="diya tr"><div class="diya-glow"></div><div class="diya-flame"></div><div class="diya-bowl"></div></div>
+  <div class="diya bl"><div class="diya-glow"></div><div class="diya-flame"></div><div class="diya-bowl"></div></div>
+  <div class="diya br"><div class="diya-glow"></div><div class="diya-flame"></div><div class="diya-bowl"></div></div>
+
+  <div class="hero-content">
+    <div class="om-symbol">ॐ</div>
+
+    <div class="g-divider gd-fade">
+      <div class="line"></div>
+      <div class="dia"></div><div class="dia lg"></div><div class="dia"></div>
+      <div class="line"></div>
+    </div>
+
+    <h1 class="hero-title">कौटुंबिक सोहळा</h1>
+
+    <div class="g-divider gd-fade">
+      <div class="line"></div>
+      <div class="dia"></div><div class="dia lg"></div><div class="dia"></div>
+      <div class="line"></div>
+    </div>
+
+    <p class="hero-tagline">✦ &nbsp; कोथमिरे परिवारातर्फे &nbsp; ✦</p>
+  </div>
+
+  <div class="scroll-hint">
+    <p>खाली पहा</p>
+    <div class="arrow-down"></div>
+  </div>
+
+  <div class="h-border bot"></div>
+</section>
+
+<!-- ═══ INVITATION CARD ═══ -->
+<section id="invitation">
+  <div class="container">
+    <div style="text-align:center" class="aos">
+      <p class="sec-label">Royal Invitation · Nashik</p>
+      <div class="floral">✿ &nbsp; ❧ &nbsp; ✿</div>
+    </div>
+
+    <div class="inv-card">
+      <div class="cc tl"></div><div class="cc tr"></div>
+      <div class="cc bl"></div><div class="cc br"></div>
+
+      <div class="inner-border">
+        <!-- 50 Badge -->
+        <div style="text-align:center">
+          <div class="badge-50">५०</div>
+        </div>
+
+        <div class="floral" style="font-size:1.1rem;letter-spacing:7px;margin:4px 0 14px">❋ &nbsp; ❀ &nbsp; ❋</div>
+
+        <div class="card-text">
+          <p style="color:var(--cream-dim);font-size:.86rem;letter-spacing:2px;margin-bottom:12px">आमचे सुपुत्र</p>
+          <span class="hl">श्री. संतोष भरत कोथमिरे</span>
+          <span class="badge">५० व्या वाढदिवसानिमित्त</span>
+
+          <span class="sub">— तसेच —</span>
+
+          <span class="hl" style="font-size:1.12em">सौ. अर्चना संतोष कोथमिरे</span>
+          <p style="color:var(--cream-dim);margin:4px 0">आणि</p>
+          <span class="hl" style="font-size:1.12em">श्री. संतोष भरत कोथमिरे</span>
+          <span class="badge">लग्न वाढदिवसानिमित्त</span>
+
+          <div class="dot-row" style="margin:22px 0">
+            <div class="dl"></div>
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+            <div class="dl"></div>
+          </div>
+
+          <p style="font-size:clamp(.95rem,2.4vw,1.1rem);line-height:2.4">
+            आयोजित&nbsp;<strong style="color:var(--gold-lt)">स्नेहमेळाव्यास</strong><br/>
+            आपली उपस्थिती <span style="color:var(--gold)">प्रार्थनीय आहे</span>.
+          </p>
+
+          <div class="floral" style="font-size:.95rem;letter-spacing:6px;margin:22px 0 16px;opacity:.45">✦ &nbsp; ✦ &nbsp; ✦</div>
+
+          <p style="color:var(--cream-dim);font-size:.82rem;letter-spacing:2px;margin-bottom:13px">आमंत्रक</p>
+
+          <span class="inv-name" style="font-size:clamp(1.05rem,2.8vw,1.38rem)">श्री. भरत गोपाळराव कोथमिरे</span>
+
+          <span class="sub" style="margin:14px 0">— तसेच —</span>
+
+          <div style="display:flex;flex-direction:column;gap:7px">
+            <span class="inv-name">श्रीराम भरत कोथमिरे</span>
+            <span class="inv-name">श्याम भरत कोथमिरे</span>
+            <span class="inv-name">भूषण भरत कोथमिरे</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ COUNTDOWN ═══ -->
+<section id="countdown">
+  <div style="text-align:center" class="aos">
+    <p class="sec-label">Event Countdown</p>
+    <h2 class="sec-heading" style="animation:textGlow 3s ease-in-out infinite">सोहळ्यापर्यंत</h2>
+    <div class="floral">✦ &nbsp; ✦ &nbsp; ✦</div>
+  </div>
+  <div class="cd-wrap">
+    <div class="cd-box aos">
+      <div class="cd-inner"><span class="cd-num" id="cd-d">00</span></div>
+      <div class="cd-lbl">दिवस</div>
+    </div>
+    <div class="cd-sep">:</div>
+    <div class="cd-box aos">
+      <div class="cd-inner"><span class="cd-num" id="cd-h">00</span></div>
+      <div class="cd-lbl">तास</div>
+    </div>
+    <div class="cd-sep">:</div>
+    <div class="cd-box aos">
+      <div class="cd-inner"><span class="cd-num" id="cd-m">00</span></div>
+      <div class="cd-lbl">मिनिटे</div>
+    </div>
+    <div class="cd-sep">:</div>
+    <div class="cd-box aos">
+      <div class="cd-inner"><span class="cd-num" id="cd-s">00</span></div>
+      <div class="cd-lbl">सेकंद</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EVENT DETAILS ═══ -->
+<section id="details">
+  <div style="text-align:center" class="aos">
+    <p class="sec-label">Event Details · कार्यक्रम तपशील</p>
+    <h2 class="sec-heading">कार्यक्रम विवरण</h2>
+    <div class="floral">✿ &nbsp; ❧ &nbsp; ✿</div>
+  </div>
+
+  <div class="det-grid container">
+    <div class="det-card">
+      <div class="det-icon">📅</div>
+      <div class="det-title">दिनांक</div>
+      <div class="det-val"><strong>१४ मे २०२६</strong>बुधवार</div>
+    </div>
+
+    <div class="det-card">
+      <div class="det-icon">🕯️</div>
+      <div class="det-title">वेळ</div>
+      <div class="det-val"><strong>सायं. ७:०० वा.</strong>onwards</div>
+    </div>
+
+    <div class="det-card">
+      <div class="det-icon">📍</div>
+      <div class="det-title">स्थळ</div>
+      <div class="det-val" style="font-size:.93rem;line-height:2">
+        <strong>Shree Tirumala Paramount</strong>
+        A Wing – 808,<br/>
+        Deepali Nagar,<br/>
+        Vinay Nagar Road,<br/>
+        Opp. Sharma Mangal Karyalay,<br/>
+        Near Mumbai Naka,<br/>
+        <strong>Nashik – 9</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ LOCATION CTA ═══ -->
+<section id="loc">
+  <div class="aos" style="text-align:center">
+    <p class="sec-label">Venue · स्थान</p>
+    <h2 class="sec-heading">आमच्याकडे या</h2>
+    <div class="floral">✦ &nbsp; ✦ &nbsp; ✦</div>
+    <p style="color:var(--cream-dim);font-size:.95rem;margin-top:8px">आपल्या उपस्थितीने हा सोहळा संपन्न करावा</p>
+    <a href="https://maps.google.com/?q=Shree+Tirumala+Paramount+Nashik"
+       target="_blank" rel="noopener" class="maps-btn">
+      <span>📍</span>
+      <span>Google Maps वर पहा</span>
+    </a>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="ft-line"></div>
+  <div class="ft-om">ॐ</div>
+  <p class="ft-main">कोथमिरे परिवारातर्फे सस्नेह निमंत्रण</p>
+  <div class="ft-div"></div>
+  <div class="floral" style="font-size:.95rem;letter-spacing:8px;margin:12px 0">✦ &nbsp; ❋ &nbsp; ✦</div>
+  <p class="ft-sub">© 2026 &nbsp;|&nbsp; Kothamire Parivar &nbsp;|&nbsp; Nashik</p>
+</footer>
+
+
+<script>
+/* ══════════════════════════════════════════════
+   PARTICLE SYSTEM
+══════════════════════════════════════════════ */
+const canvas = document.getElementById('particleCanvas');
+const ctx    = canvas.getContext('2d');
+let W, H;
+
+function resize(){ W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+window.addEventListener('resize', resize);
+resize();
+
+class Particle {
+  constructor(){ this.reset(true); }
+  reset(init){
+    this.x    = Math.random() * W;
+    this.y    = init ? Math.random() * H : H + 10;
+    this.r    = Math.random() * 2.2 + .4;
+    this.vy   = -(Math.random() * .55 + .18);
+    this.vx   = (Math.random() - .5) * .28;
+    this.a    = Math.random() * .65 + .1;
+    this.da   = (Math.random() * .004 + .001) * (Math.random() > .5 ? 1 : -1);
+    this.gold = Math.random() > .28;
+    this.star = Math.random() > .72;
+    this.ang  = Math.random() * Math.PI * 2;
+    this.das  = (Math.random() - .5) * .018;
+  }
+  update(){
+    this.y  += this.vy;
+    this.x  += this.vx + Math.sin(this.ang) * .18;
+    this.ang += this.das;
+    this.a  += this.da;
+    if(this.a > .78 || this.a < .05) this.da *= -1;
+    if(this.y < -12 || this.x < -12 || this.x > W + 12) this.reset(false);
+  }
+  draw(){
+    ctx.save();
+    ctx.globalAlpha = this.a;
+    if(this.star){
+      ctx.fillStyle = this.gold ? '#f5d76e' : '#fdf8f0';
+      ctx.shadowBlur = 7; ctx.shadowColor = this.gold ? '#d4af37' : '#fff';
+      ctx.font = `${this.r * 4}px serif`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('✦', this.x, this.y);
+    } else {
+      ctx.beginPath(); ctx.arc(this.x, this.y, this.r, 0, Math.PI*2);
+      if(this.gold){
+        const g = ctx.createRadialGradient(this.x,this.y,0,this.x,this.y,this.r*2.5);
+        g.addColorStop(0,'#ffd700'); g.addColorStop(1,'rgba(212,175,55,0)');
+        ctx.fillStyle = g;
+        ctx.shadowBlur = 9; ctx.shadowColor = '#d4af37';
+      } else {
+        ctx.fillStyle = 'rgba(245,230,200,.85)';
+      }
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+}
+
+const particleCount = window.innerWidth <= 700 ? 60 : 130;
+const particles = Array.from({length:particleCount}, () => new Particle());
+
+function animLoop(){
+  ctx.clearRect(0,0,W,H);
+  particles.forEach(p=>{ p.update(); p.draw(); });
+  requestAnimationFrame(animLoop);
+}
+animLoop();
+
+/* ══════════════════════════════════════════════
+   COUNTDOWN
+══════════════════════════════════════════════ */
+function updateCD(){
+  const target = new Date('2026-05-14T19:00:00+05:30');
+  const diff   = target - new Date();
+  if(diff <= 0){
+    ['cd-d','cd-h','cd-m','cd-s'].forEach(id => document.getElementById(id).textContent='00');
+    return;
+  }
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor(diff % 86400000 / 3600000);
+  const m = Math.floor(diff % 3600000 / 60000);
+  const s = Math.floor(diff % 60000 / 1000);
+  document.getElementById('cd-d').textContent = String(d).padStart(2,'0');
+  document.getElementById('cd-h').textContent = String(h).padStart(2,'0');
+  document.getElementById('cd-m').textContent = String(m).padStart(2,'0');
+  document.getElementById('cd-s').textContent = String(s).padStart(2,'0');
+}
+updateCD();
+setInterval(updateCD, 1000);
+
+/* ══════════════════════════════════════════════
+   FLOATING BALLOONS
+══════════════════════════════════════════════ */
+const balloonStyles = [
+  { bg:'linear-gradient(135deg,#d4af37,#f5d76e,#d4af37)' },
+  { bg:'linear-gradient(135deg,#b8860b,#d4af37,#b8860b)' },
+  { bg:'linear-gradient(135deg,#8b1a2e,#b82c44,#8b1a2e)' },
+  { bg:'linear-gradient(135deg,#ffd700,#ffec6e,#ffd700)' },
+  { bg:'linear-gradient(135deg,#a07828,#d4af37,#a07828)' },
+  { bg:'linear-gradient(135deg,#c8900a,#e8b030,#c8900a)' },
+];
+
+(function createBalloons(){
+  const mobile = window.innerWidth <= 700;
+
+  /* On mobile: balloons peek from edges (0-2% left, 91-97% right)
+     On desktop: wider side columns (0-10% left, 88-98% right) */
+  const leftPositions  = mobile ? [0, 1.2, 0.5]              : [0.5, 3, 6, 9, 1.5, 4.5, 7.5];
+  const rightPositions = mobile ? [91, 94, 96.5]             : [88,  91, 94, 97, 89.5, 92.5, 95.5];
+  const allPositions   = [...leftPositions, ...rightPositions];
+
+  allPositions.forEach((pos, i) => {
+    const el = document.createElement('div');
+    el.className = 'balloon';
+    const s   = balloonStyles[i % balloonStyles.length];
+    const dur = (mobile ? 12 : 15) + Math.random() * 9;
+    const sx  = pos < 50 ? -(Math.random() * (mobile ? 12 : 30)) : (Math.random() * (mobile ? 12 : 30));
+    el.style.cssText = `
+      background:${s.bg};
+      box-shadow:0 0 18px rgba(212,175,55,.32),inset -7px -7px 18px rgba(0,0,0,.22);
+      left:${pos}%;
+      animation-name:floatUp;
+      animation-duration:${dur}s;
+      animation-delay:${i * 1.4}s;
+      animation-timing-function:linear;
+      animation-iteration-count:infinite;
+      --sx:${sx}px;
+    `;
+    el.innerHTML = '<span style="position:relative;z-index:2">५०</span>';
+    document.body.appendChild(el);
+  });
+})();
+
+/* ══════════════════════════════════════════════
+   SCROLL ANIMATIONS (IntersectionObserver)
+══════════════════════════════════════════════ */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting) e.target.classList.add('on');
+  });
+}, { threshold:.12, rootMargin:'0px 0px -40px 0px' });
+
+document.querySelectorAll('.aos,.inv-card,.det-card').forEach((el,i) => {
+  if(el.classList.contains('det-card')) el.style.transitionDelay = `${i * .12}s`;
+  io.observe(el);
+});
+
+/* ══════════════════════════════════════════════
+   SPARKLE EFFECTS
+══════════════════════════════════════════════ */
+function spawnSparkle(x, y){
+  const el = document.createElement('div');
+  el.className = 'sparkle';
+  el.textContent = ['✦','✧','❋','❀','✿'][Math.floor(Math.random()*5)];
+  el.style.left = x + 'px';
+  el.style.top  = y + 'px';
+  el.style.fontSize = (10 + Math.random()*12) + 'px';
+  el.style.color = Math.random() > .4 ? '#f5d76e' : '#d4af37';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 900);
+}
+
+const isMobile = window.innerWidth <= 700;
+
+/* Fewer sparkles on mobile to keep performance smooth */
+setInterval(() => {
+  spawnSparkle(Math.random()*window.innerWidth, Math.random()*window.innerHeight);
+}, isMobile ? 1400 : 700);
+
+/* Mouse sparkles only on desktop */
+if(!isMobile){
+  let lastM = 0;
+  document.addEventListener('mousemove', e => {
+    const now = Date.now();
+    if(now - lastM > 180){ spawnSparkle(e.clientX, e.clientY); lastM = now; }
+  });
+}
+
+/* ══════════════════════════════════════════════
+   MUSIC — Web Audio API ambient raga drone
+══════════════════════════════════════════════ */
+let aCtx, mGain, oscs=[], playing=false, melTimer=null;
+
+function buildAudio(){
+  aCtx  = new (window.AudioContext||window.webkitAudioContext)();
+  mGain = aCtx.createGain();
+  mGain.gain.value = 0;
+  mGain.connect(aCtx.destination);
+
+  /* Simple reverb via feedback delay */
+  const dly1 = aCtx.createDelay(2), dly2 = aCtx.createDelay(2);
+  const dg1  = aCtx.createGain(),  dg2  = aCtx.createGain();
+  dly1.delayTime.value = .28; dg1.gain.value = .14;
+  dly2.delayTime.value = .52; dg2.gain.value = .09;
+  dly1.connect(dg1); dg1.connect(mGain);
+  dly2.connect(dg2); dg2.connect(mGain);
+
+  /* Drone — Sa Pa Sa' (C3-G3-C4) + Ma (F3) — Indian pentatonic */
+  const droneFreqs = [130.81, 196.00, 261.63, 349.23, 392.00];
+  const droneVols  = [ .10,    .06,    .08,    .04,    .05  ];
+
+  droneFreqs.forEach((f, i) => {
+    const osc = aCtx.createOscillator();
+    const og  = aCtx.createGain();
+    const lfo = aCtx.createOscillator();
+    const lg  = aCtx.createGain();
+
+    lfo.frequency.value = .18 + Math.random()*.15;
+    lg.gain.value = 1.5 + Math.random();
+    lfo.connect(lg); lg.connect(osc.frequency);
+
+    osc.type = i === 0 ? 'triangle' : 'sine';
+    osc.frequency.value = f;
+    og.gain.value = droneVols[i];
+
+    osc.connect(og); og.connect(mGain);
+    og.connect(dly1); og.connect(dly2);
+
+    osc.start(); lfo.start();
+    oscs.push(osc, lfo);
+  });
+}
+
+function playMelody(){
+  if(!playing) return;
+  /* Pentatonic melody: C4 E4 G4 A4 C5 A4 G4 E4 */
+  const notes = [523.25,659.26,783.99,880.00,1046.50,880.00,783.99,659.26];
+  let i = 0;
+  function next(){
+    if(!playing) return;
+    const n  = aCtx.createOscillator();
+    const ng = aCtx.createGain();
+    n.type = 'sine';
+    n.frequency.value = notes[i % notes.length];
+    ng.gain.setValueAtTime(0, aCtx.currentTime);
+    ng.gain.linearRampToValueAtTime(.038, aCtx.currentTime+.12);
+    ng.gain.linearRampToValueAtTime(0,    aCtx.currentTime+1.15);
+    n.connect(ng); ng.connect(mGain);
+    n.start(); n.stop(aCtx.currentTime+1.3);
+    i++;
+    melTimer = setTimeout(next, 1350);
+  }
+  next();
+}
+
+function toggleMusic(){
+  const btn   = document.getElementById('musicBtn');
+  const label = document.getElementById('musicLabel');
+  if(!aCtx) buildAudio();
+  if(!playing){
+    aCtx.resume();
+    mGain.gain.linearRampToValueAtTime(.72, aCtx.currentTime+1.2);
+    playing = true;
+    btn.classList.remove('paused');
+    label.textContent = 'थांबवा';
+    playMelody();
+  } else {
+    mGain.gain.linearRampToValueAtTime(0, aCtx.currentTime+.6);
+    playing = false;
+    clearTimeout(melTimer);
+    btn.classList.add('paused');
+    label.textContent = 'संगीत';
+  }
+}
+</script>
+</body>
+</html>
